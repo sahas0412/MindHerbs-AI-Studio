@@ -1,0 +1,13 @@
+{
+  "name": "mindherbs-ai-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MindHerbs AI Studio: a browser image editor with AI-powered editing tools.",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "start": "node dev-server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

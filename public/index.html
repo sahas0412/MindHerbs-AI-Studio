@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MindHerbs AI Studio</title>
+  <meta name="description" content="Edit images with AI-powered tools: remove backgrounds, upscale, auto-enhance and more.">
+  <meta name="theme-color" content="#2b1630">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20C4 10 9.500 4.500 20 4c0 10.500-5.500 16-16 16z"/><path d="M4.500 19.500 14 10"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.500a5.500 5.500 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.500a5.500 5.500 0 0 0 0 11H13"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m10.800 12.200 9.200-9.200"/><path d="m16 7 3 3"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3l1.800 4.700L17.500 9.500l-4.700 1.800L11 16l-1.800-4.700L4.500 9.500l4.700-1.800z"/><path d="M19 15l.8 2.200L22 18l-2.200.8L19 21l-.8-2.200L16 18l2.200-.8z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9"/><path d="M19 6h1"/><circle cx="16" cy="6" r="2.500"/><path d="M4 12h1"/><path d="M11 12h9"/><circle cx="8" cy="12" r="2.500"/><path d="M4 18h11"/><path d="M21 18h-1"/><circle cx="18" cy="18" r="2.500"/></symbol>
+    <symbol id="i-filters" viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></symbol>
+    <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.100-3.100a2 2 0 0 0-2.800 0L6 21"/></symbol>
+    <symbol id="i-rot-cw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.700L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-rot-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-flip-h" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="m16 7 5 5-5 5V7z"/><path d="m8 7-5 5 5 5V7z"/></symbol>
+    <symbol id="i-flip-v" viewBox="0 0 24 24"><path d="M3 12h18"/><path d="m7 8 5-5 5 5H7z"/><path d="m7 16 5 5 5-5H7z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="MindHerbs AI Studio">
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-leaf"/></svg>
+      <span class="brand-name">MindHerbs</span>
+      <span class="brand-sub">AI Studio</span>
+    </a>
+
+    <div class="actions">
+      <button class="btn" id="btnOpen" type="button"><svg aria-hidden="true"><use href="#i-upload"/></svg><span>Open image</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      <button class="btn icon" id="btnUndo" type="button" aria-label="Undo" title="Undo (Ctrl+Z)" disabled><svg aria-hidden="true"><use href="#i-undo"/></svg></button>
+      <button class="btn icon" id="btnRedo" type="button" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled><svg aria-hidden="true"><use href="#i-redo"/></svg></button>
+      <button class="btn icon" id="btnCompare" type="button" aria-label="Hold to compare with the original" title="Hold to see the original" disabled><svg aria-hidden="true"><use href="#i-eye"/></svg></button>
+      <button class="btn icon" id="btnSettings" type="button" aria-label="Access code" title="Access code"><svg aria-hidden="true"><use href="#i-key"/></svg></button>
+      <button class="btn primary" id="btnExport" type="button" disabled><svg aria-hidden="true"><use href="#i-download"/></svg><span>Export</span></button>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Tools">
+    <button class="rail-btn is-active" type="button" data-tab="ai"><svg aria-hidden="true"><use href="#i-sparkles"/></svg><span>AI Magic</span></button>
+    <button class="rail-btn" type="button" data-tab="adjust"><svg aria-hidden="true"><use href="#i-sliders"/></svg><span>Adjust</span></button>
+    <button class="rail-btn" type="button" data-tab="filters"><svg aria-hidden="true"><use href="#i-filters"/></svg><span>Looks</span></button>
+    <button class="rail-btn" type="button" data-tab="transform"><svg aria-hidden="true"><use href="#i-crop"/></svg><span>Crop</span></button>
+    <button class="rail-btn" type="button" data-tab="backdrop"><svg aria-hidden="true"><use href="#i-image"/></svg><span>Backdrop</span></button>
+    <button class="rail-btn" type="button" data-tab="export"><svg aria-hidden="true"><use href="#i-download"/></svg><span>Export</span></button>
+  </nav>
+
+  <main class="stage-area" id="stageArea">
+    <div class="empty" id="emptyState">
+      <div class="drop-card" id="dropCard">
+        <svg class="drop-leaf" aria-hidden="true"><use href="#i-leaf"/></svg>
+        <h1>Bring a frame to the stage</h1>
+        <p>Drop an image here, paste one from your clipboard, or pick a file. Everything you do stays editable until you export.</p>
+        <div class="drop-actions">
+          <button class="btn primary" id="btnEmptyOpen" type="button"><svg aria-hidden="true"><use href="#i-upload"/></svg><span>Open image</span></button>
+          <button class="btn" id="btnSample" type="button">Try a sample</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="canvas-wrap" id="canvasWrap" hidden>
+      <canvas id="stage" aria-label="Image preview"></canvas>
+      <div class="crop-box" id="cropBox" hidden>
+        <span class="crop-info" id="cropInfo"></span>
+        <i class="crop-handle" data-h="nw"></i>
+        <i class="crop-handle" data-h="ne"></i>
+        <i class="crop-handle" data-h="sw"></i>
+        <i class="crop-handle" data-h="se"></i>
+      </div>
+    </div>
+  </main>
+
+  <div class="statusbar" id="statusbar" hidden>
+    <span id="statusInfo"></span>
+    <div class="zoom">
+      <button class="btn icon sm" id="zoomOut" type="button" aria-label="Zoom out"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+      <button class="btn sm" id="zoomLabel" type="button" title="Fit to screen">Fit</button>
+      <button class="btn icon sm" id="zoomIn" type="button" aria-label="Zoom in"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+    </div>
+  </div>
+
+  <aside class="panel" id="panel">
+
+    <!-- AI MAGIC -->
+    <section data-panel="ai" role="tabpanel">
+      <h2>AI Magic</h2>
+      <p class="lede">One-click edits. The AI steps run through your own API keys.</p>
+
+      <article class="tool-card">
+        <header><h3>Auto-enhance</h3><span class="chip free">Free, in your browser</span></header>
+        <p>Balances light, color cast and sharpness in a single pass.</p>
+        <button class="btn block" id="aiEnhance" type="button">Enhance photo</button>
+      </article>
+
+      <article class="tool-card" data-feature="suggest">
+        <header><h3>Smart suggest</h3><span class="chip ai">Claude</span></header>
+        <p>Claude studies your photo and sets the sliders for you. You can fine-tune afterwards.</p>
+        <button class="btn block ai" id="aiSuggest" type="button">Suggest edits</button>
+        <p class="note" id="suggestNote" hidden></p>
+        <p class="status" data-status-for="suggest"></p>
+      </article>
+
+      <article class="tool-card" data-feature="removeBg">
+        <header><h3>Remove background</h3><span class="chip ai">remove.bg</span></header>
+        <p>Cuts out the subject and keeps full resolution. Pair it with a new backdrop.</p>
+        <button class="btn block ai" id="aiRemoveBg" type="button">Remove background</button>
+        <p class="status" data-status-for="removeBg"></p>
+      </article>
+
+      <article class="tool-card" data-feature="upscale">
+        <header><h3>Upscale 4×</h3><span class="chip ai">Stability AI</span></header>
+        <p>Adds detail to small or soft images. Large photos are reduced first, so this works best on small images and frames.</p>
+        <button class="btn block ai" id="aiUpscale" type="button">Upscale image</button>
+        <p class="status" data-status-for="upscale"></p>
+      </article>
+
+      <article class="tool-card" data-feature="replace">
+        <header><h3>Change an object</h3><span class="chip ai">Stability AI</span></header>
+        <p>Describe what to change in plain words.</p>
+        <label class="field">
+          <span>Action</span>
+          <select id="replaceMode">
+            <option value="replace">Replace something</option>
+            <option value="recolor">Recolor something</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>What to change</span>
+          <input id="replaceTarget" type="text" maxlength="200" placeholder="the guitar">
+        </label>
+        <label class="field">
+          <span>Change it to</span>
+          <input id="replacePrompt" type="text" maxlength="400" placeholder="a red electric guitar">
+        </label>
+        <button class="btn block ai" id="aiReplace" type="button">Apply change</button>
+        <p class="status" data-status-for="replace"></p>
+      </article>
+    </section>
+
+    <!-- ADJUST -->
+    <section data-panel="adjust" role="tabpanel" hidden>
+      <h2>Adjust</h2>
+      <p class="lede">Double-click a slider to reset it.</p>
+      <div id="sliders"></div>
+      <button class="btn block" id="resetAdjust" type="button">Reset adjustments</button>
+    </section>
+
+    <!-- LOOKS -->
+    <section data-panel="filters" role="tabpanel" hidden>
+      <h2>Looks</h2>
+      <p class="lede">A look sets the sliders. Tweak them in Adjust afterwards.</p>
+      <div class="filter-grid" id="filterGrid"></div>
+    </section>
+
+    <!-- CROP -->
+    <section data-panel="transform" role="tabpanel" hidden>
+      <h2>Crop and transform</h2>
+
+      <h3 class="group">Rotate and flip</h3>
+      <div class="btn-row">
+        <button class="btn icon" id="btnRotL" type="button" aria-label="Rotate left" title="Rotate left"><svg aria-hidden="true"><use href="#i-rot-ccw"/></svg></button>
+        <button class="btn icon" id="btnRotR" type="button" aria-label="Rotate right" title="Rotate right"><svg aria-hidden="true"><use href="#i-rot-cw"/></svg></button>
+        <button class="btn icon" id="btnFlipH" type="button" aria-label="Flip horizontally" title="Flip horizontally"><svg aria-hidden="true"><use href="#i-flip-h"/></svg></button>
+        <button class="btn icon" id="btnFlipV" type="button" aria-label="Flip vertically" title="Flip vertically"><svg aria-hidden="true"><use href="#i-flip-v"/></svg></button>
+      </div>
+
+      <h3 class="group">Crop</h3>
+      <p class="hint">Pick a shape, then drag the box on the image.</p>
+      <div class="chips" id="aspectChips">
+        <button class="chip-btn" type="button" data-aspect="free">Free</button>
+        <button class="chip-btn" type="button" data-aspect="1:1">Square</button>
+        <button class="chip-btn" type="button" data-aspect="9:16">Shorts 9:16</button>
+        <button class="chip-btn" type="button" data-aspect="16:9">Thumbnail 16:9</button>
+        <button class="chip-btn" type="button" data-aspect="4:5">Portrait 4:5</button>
+        <button class="chip-btn" type="button" data-aspect="3:2">Photo 3:2</button>
+      </div>
+      <div class="btn-row" id="cropActions" hidden>
+        <button class="btn primary grow" id="btnCropApply" type="button">Apply crop</button>
+        <button class="btn" id="btnCropCancel" type="button">Cancel</button>
+      </div>
+
+      <h3 class="group">Resize</h3>
+      <div class="resize">
+        <label class="field"><span>Width (px)</span><input id="resizeW" type="number" min="1" max="8000" inputmode="numeric"></label>
+        <label class="field"><span>Height (px)</span><input id="resizeH" type="number" min="1" max="8000" inputmode="numeric"></label>
+      </div>
+      <label class="check"><input id="resizeLock" type="checkbox" checked> Keep proportions</label>
+      <button class="btn block" id="btnResize" type="button">Resize image</button>
+    </section>
+
+    <!-- BACKDROP -->
+    <section data-panel="backdrop" role="tabpanel" hidden>
+      <h2>Backdrop</h2>
+      <p class="lede">Fills transparent areas, such as after removing the background.</p>
+      <div class="seg" id="backdropMode" role="group" aria-label="Backdrop type">
+        <button type="button" data-backdrop="none">None</button>
+        <button type="button" data-backdrop="color">Color</button>
+        <button type="button" data-backdrop="gradient">Gradient</button>
+      </div>
+
+      <div id="bdColor" hidden>
+        <div class="swatches" id="swatches"></div>
+        <label class="field inline"><span>Custom color</span><input id="bgColor" type="color" value="#2b1630"></label>
+      </div>
+      <div id="bdGradient" hidden>
+        <div class="gradients" id="gradientGrid"></div>
+      </div>
+    </section>
+
+    <!-- EXPORT -->
+    <section data-panel="export" role="tabpanel" hidden>
+      <h2>Export</h2>
+      <fieldset class="fmt">
+        <legend>Format</legend>
+        <label><input type="radio" name="fmt" value="png" checked> PNG</label>
+        <label><input type="radio" name="fmt" value="jpg"> JPEG</label>
+        <label><input type="radio" name="fmt" value="webp"> WebP</label>
+      </fieldset>
+      <label class="field" id="qualityRow">
+        <span>Quality <output id="qualityVal">92</output></span>
+        <input id="quality" type="range" min="40" max="100" value="92">
+      </label>
+      <label class="field">
+        <span>Size</span>
+        <select id="scaleSel">
+          <option value="100">Full size</option>
+          <option value="75">75%</option>
+          <option value="50">50%</option>
+          <option value="25">25%</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>File name</span>
+        <input id="fileName" type="text" maxlength="80" value="mindherbs-edit">
+      </label>
+      <p class="hint" id="exportInfo"></p>
+      <button class="btn primary block" id="btnDownload" type="button"><svg aria-hidden="true"><use href="#i-download"/></svg><span>Download image</span></button>
+    </section>
+
+  </aside>
+</div>
+
+<div class="busy" id="busy" hidden role="status" aria-live="polite">
+  <div class="busy-card"><span class="spinner" aria-hidden="true"></span><span id="busyText">Working…</span></div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h2>Access code</h2>
+    <p class="hint">This studio asks for a code before it runs AI tools. Enter the one set in <code>APP_ACCESS_CODE</code>.</p>
+    <label class="field">
+      <span>Access code</span>
+      <input id="accessCode" type="password" autocomplete="off">
+    </label>
+    <div class="btn-row">
+      <button class="btn primary grow" id="saveAccess" value="save">Save code</button>
+      <button class="btn" value="cancel">Close</button>
+    </div>
+  </form>
+</dialog>
+
+<input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden>
+
+<script src="/app.js"></script>
+</body>
+</html>
